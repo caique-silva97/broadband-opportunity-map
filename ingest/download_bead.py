@@ -29,13 +29,20 @@ def file_url(table: str) -> str:
 
 
 def download_file(url: str, destination: Path) -> int:
+    """Download url to destination via a .part file, so a failed download never looks complete."""
+    part_file = destination.with_name(destination.name + ".part")
     bytes_written = 0
-    with requests.get(url, stream=True, timeout=TIMEOUT) as response:
-        response.raise_for_status()
-        with open(destination, "wb") as f:
-            for chunk in response.iter_content(chunk_size=CHUNK_SIZE):
-                f.write(chunk)
-                bytes_written += len(chunk)
+    try:
+        with requests.get(url, stream=True, timeout=TIMEOUT) as response:
+            response.raise_for_status()
+            with open(part_file, "wb") as f:
+                for chunk in response.iter_content(chunk_size=CHUNK_SIZE):
+                    f.write(chunk)
+                    bytes_written += len(chunk)
+    except BaseException:
+        part_file.unlink(missing_ok=True)
+        raise
+    part_file.replace(destination)
     return bytes_written
 
 
@@ -44,6 +51,9 @@ if __name__ == "__main__":
     for table in TABLES:  # test with one file first; switch to TABLES once it works
         url = file_url(table)
         destination = run_folder / f"{table}_{RELEASE}.parquet"
+        if destination.exists():
+            print(f"Skipping {destination.name} (already downloaded in this run folder)")
+            continue
         print(f"Downloading {url}")
         size = download_file(url, destination)
         print(f"  saved {size / 1_000_000:.1f} MB -> {destination.name}")
