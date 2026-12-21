@@ -1,5 +1,5 @@
 .venv/
 data/
-warehouse/*.duckdb
+warehouse/*.duckdb*
 .env
 docs/
