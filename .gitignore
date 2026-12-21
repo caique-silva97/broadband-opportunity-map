@@ -3,3 +3,4 @@ data/
 warehouse/*.duckdb*
 .env
 docs/
+__pycache__/
