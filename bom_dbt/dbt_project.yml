@@ -33,3 +33,7 @@ models:
   bom_dbt:
     staging:
       +materialized: view
+      +schema: staging
+
+vars:
+  target_states: ['TX', 'LA', 'MS', 'OK', 'NM', 'AZ']
