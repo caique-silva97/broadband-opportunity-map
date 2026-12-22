@@ -1,0 +1,15 @@
+sources:
+  - name: bead
+    description: "BEAD Final Proposal data from BroadbandExpanded, loaded into DuckDB by ingest/load_raw.py."
+    schema: raw
+    tables:
+      - name: subgrantee
+        description: "One row per provider per state (from fp_subgrantees)."
+      - name: project
+        description: "One row per funded project (from fp_deployment_projects)."
+      - name: location
+        description: "One row per funded location, or BSL (from fp_locations)."
+      - name: no_bead
+        description: "Locations covered without BEAD funding (from fp_no_bead_locations)."
+      - name: cai
+        description: "Community anchor institutions: schools, libraries, health facilities."
