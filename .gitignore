@@ -4,3 +4,4 @@ warehouse/*.duckdb*
 .env
 docs/
 __pycache__/
+logs/

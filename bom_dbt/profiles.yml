@@ -1,0 +1,7 @@
+bom_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../warehouse/bom.duckdb
+      threads: 4
